@@ -4,7 +4,7 @@
 
 Data Structures coursework implementing AVL and splay trees in Python, with an interactive visualizer and property tests. The original assignment asked for the tree classes, the rotation methods, the state of both trees after a fixed sequence of insertions, searches and deletions, and a discussion of optimal trees and search performance.
 
-**Interactive visualizer:** https://franciscojcardoso.github.io/ED2-Lista01/
+**Interactive visualizer:** https://franciscojcardoso.github.io/avl-splay-tree-visualizer/
 The page goes live once GitHub Pages is enabled for this repository in Settings, Pages, branch `main`, folder `docs`. It runs entirely in the browser with plain HTML, CSS and JavaScript, no dependencies.
 
 ## What is in the repository
@@ -54,7 +54,7 @@ A binary search tree keeps smaller keys on the left and larger keys on the right
 
 Trabalho da disciplina de Estruturas de Dados implementando árvores AVL e splay em Python, com visualizador interativo e testes de propriedade. A lista original pedia as classes das árvores, os métodos de rotação, o estado das duas árvores após uma sequência fixa de inserções, buscas e deleções, e a discussão de árvores ótimas e desempenho de busca.
 
-**Visualizador interativo:** https://franciscojcardoso.github.io/ED2-Lista01/
+**Visualizador interativo:** https://franciscojcardoso.github.io/avl-splay-tree-visualizer/
 A página entra no ar ao ativar o GitHub Pages deste repositório em Settings, Pages, branch `main`, pasta `docs`. Ela roda inteira no navegador com HTML, CSS e JavaScript puros, sem dependências.
 
 ## O que tem no repositório
