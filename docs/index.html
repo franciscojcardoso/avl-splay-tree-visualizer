@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visualizador de árvores AVL e splay</title>
+  <meta name="description" content="Visualizador interativo de árvores AVL e splay: inserir, remover, pesquisar e ver rotações passo a passo, com a teoria das árvores.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <h1>Árvores AVL e splay</h1>
+    <p>Insira, remova e pesquise valores e veja a árvore se reorganizar passo a passo. O visualizador usa os mesmos algoritmos do código Python deste repositório.</p>
+  </header>
+
+  <main>
+    <section class="painel" aria-labelledby="titulo-controles">
+      <h2 id="titulo-controles">Controles</h2>
+
+      <fieldset class="grupo-arvore">
+        <legend>Tipo de árvore</legend>
+        <label>
+          <input type="radio" name="tipo-arvore" value="avl" checked>
+          AVL, balanceada por altura
+        </label>
+        <label>
+          <input type="radio" name="tipo-arvore" value="splay">
+          Splay, reorganiza pelo acesso
+        </label>
+        <p class="ajuda">Ao trocar o tipo, os mesmos valores são reinseridos na outra árvore, na ordem em que foram inseridos.</p>
+      </fieldset>
+
+      <form id="formulario-operacao" class="linha-operacao">
+        <div class="campo">
+          <label for="campo-valor">Valor inteiro</label>
+          <input id="campo-valor" name="valor" type="number" step="1" inputmode="numeric" placeholder="Ex.: 42" required>
+        </div>
+        <div class="botoes">
+          <button type="submit" data-operacao="inserir">Inserir</button>
+          <button type="submit" data-operacao="remover">Remover</button>
+          <button type="submit" data-operacao="pesquisar">Pesquisar</button>
+        </div>
+      </form>
+
+      <div class="linha-acoes">
+        <button type="button" id="botao-exemplo">Inserir sequência do exercício</button>
+        <button type="button" id="botao-aleatorios">Gerar 10 aleatórios</button>
+        <button type="button" id="botao-limpar">Limpar árvore</button>
+      </div>
+
+      <p id="mensagem-status" class="status" role="status" aria-live="polite">Árvore vazia. Insira um valor para começar.</p>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-visualizacao">
+      <h2 id="titulo-visualizacao">Visualização</h2>
+      <p id="descricao-passo" class="descricao-passo">Nenhuma operação ainda.</p>
+      <div class="controles-passo">
+        <button type="button" id="botao-passo-anterior" disabled>Passo anterior</button>
+        <span id="contador-passo" aria-label="Passo atual">Passo 0 de 0</span>
+        <button type="button" id="botao-proximo-passo" disabled>Próximo passo</button>
+        <button type="button" id="botao-reproduzir" disabled>Reproduzir</button>
+      </div>
+      <div class="area-arvore">
+        <svg id="desenho-arvore" role="img" aria-labelledby="titulo-svg descricao-svg" viewBox="0 0 960 420" preserveAspectRatio="xMidYMid meet">
+          <title id="titulo-svg">Desenho da árvore</title>
+          <desc id="descricao-svg">Árvore vazia.</desc>
+        </svg>
+      </div>
+      <p class="legenda">
+        <span class="amostra amostra-destaque" aria-hidden="true"></span> nó em destaque na operação
+        <span class="amostra amostra-caminho" aria-hidden="true"></span> caminho percorrido
+        <span class="legenda-texto">Na AVL, o número pequeno ao lado de cada nó é o fator de balanceamento e, abaixo do valor, a altura.</span>
+      </p>
+      <p id="resumo-arvore" class="resumo">Conteúdo em ordem: vazio.</p>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-registro">
+      <h2 id="titulo-registro">Registro de operações</h2>
+      <ol id="registro-operacoes" class="registro"></ol>
+    </section>
+
+    <section class="painel teoria" aria-labelledby="titulo-teoria">
+      <h2 id="titulo-teoria">Teoria das árvores</h2>
+
+      <h3>Árvore binária de busca, a base das duas</h3>
+      <p>Numa árvore binária de busca (binary search tree, BST), cada nó guarda uma chave e tem no máximo dois filhos. Tudo que está na subárvore esquerda é menor que a chave do nó, e tudo que está na direita é maior. Buscar, inserir e remover descem comparando a chave procurada com cada nó do caminho, descartando metade do espaço a cada passo quando a árvore está equilibrada. Percorrer a árvore em ordem, esquerda, nó, direita, devolve as chaves ordenadas.</p>
+      <p>O problema é que a BST comum não promete equilíbrio. Inserir valores já ordenados transforma a árvore numa lista encadeada, e cada operação passa a custar tempo linear. AVL e splay são duas respostas diferentes para esse problema.</p>
+
+      <h3>AVL: equilíbrio garantido pela altura</h3>
+      <p>A árvore AVL, de Adelson-Velsky e Landis, mantém para todo nó o fator de balanceamento, definido aqui como altura da subárvore direita menos altura da esquerda, sempre entre -1 e 1. Folha tem altura 0 e subárvore vazia tem altura -1, a mesma convenção do código Python deste repositório. Com essa regra, a altura total fica sempre proporcional ao logaritmo do número de nós.</p>
+      <p>Quando uma inserção ou remoção deixa um nó com fator 2 ou -2, rotações restauram a regra sem quebrar a ordenação. São quatro casos:</p>
+      <ul>
+        <li><strong>Esquerda-esquerda:</strong> o peso está na esquerda do filho esquerdo. Uma rotação simples à direita resolve.</li>
+        <li><strong>Direita-direita:</strong> o peso está na direita do filho direito. Uma rotação simples à esquerda resolve.</li>
+        <li><strong>Esquerda-direita:</strong> o peso está na direita do filho esquerdo. Primeiro uma rotação à esquerda no filho, depois uma à direita no nó.</li>
+        <li><strong>Direita-esquerda:</strong> o peso está na esquerda do filho direito. Primeiro uma rotação à direita no filho, depois uma à esquerda no nó.</li>
+      </ul>
+      <p>Experimente inserir 10, 20, 30 no visualizador: o nó 10 fica com fator 2, caso direita-direita, e uma rotação à esquerda coloca o 20 na raiz. Inserir 30, 10, 20 mostra o caso direita-esquerda com rotação dupla.</p>
+
+      <h3>Splay: equilíbrio pelo acesso</h3>
+      <p>A árvore splay, de Sleator e Tarjan, não guarda altura nem fator. Em vez disso, toda operação termina com um splay, uma sequência de rotações que leva o nó acessado para a raiz. Quem foi acessado agora fica no topo, e os nós do caminho sobem junto, ficando mais perto da raiz. A aposta é a localidade de acesso: em muitos usos reais, o que foi acessado recentemente tende a ser acessado de novo, como páginas recentes num cache ou palavras repetidas num texto.</p>
+      <p>O splay olha o nó, o pai e o avô, e aplica um de três padrões:</p>
+      <ul>
+        <li><strong>Zig ou zag:</strong> o pai é a raiz. Uma rotação simples, à direita se o nó é filho esquerdo, à esquerda se é filho direito.</li>
+        <li><strong>Zig-zig ou zag-zag:</strong> nó e pai estão do mesmo lado. Gira primeiro o avô, depois o pai. Essa ordem é o coração da splay, porque achata caminhos longos em vez de só empurrar o nó para cima.</li>
+        <li><strong>Zig-zag ou zag-zig:</strong> nó e pai estão de lados opostos. Gira primeiro o pai, depois o avô, como a rotação dupla da AVL.</li>
+      </ul>
+      <p>Nesta implementação, inserir e pesquisar com sucesso levam o nó para a raiz, duplicata não entra mas sobe para a raiz, e pesquisa sem sucesso não reorganiza a árvore. Remover também sobe o nó para a raiz antes de transplantar o sucessor em ordem.</p>
+
+      <h3>Complexidades e quando usar cada uma</h3>
+      <table>
+        <caption>Complexidade das operações principais</caption>
+        <thead>
+          <tr><th scope="col">Operação</th><th scope="col">AVL</th><th scope="col">Splay</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Buscar</th><td>O(log n) no pior caso</td><td>O(log n) amortizado</td></tr>
+          <tr><th scope="row">Inserir</th><td>O(log n) no pior caso</td><td>O(log n) amortizado</td></tr>
+          <tr><th scope="row">Remover</th><td>O(log n) no pior caso</td><td>O(log n) amortizado</td></tr>
+          <tr><th scope="row">Memória extra por nó</th><td>altura</td><td>ponteiro para o pai, nesta implementação</td></tr>
+        </tbody>
+      </table>
+      <p>A AVL promete o pior caso: nenhuma operação individual demora mais que o logaritmo, o que importa quando cada resposta tem prazo, como num índice de banco de dados. A splay promete a média ao longo de uma sequência: uma operação isolada pode ser lenta se a árvore estiver degenerada, mas o splay conserta o caminho e as próximas tendem a ser rápidas. Com acessos repetidos e localidade, a splay pode vencer a AVL na prática, mesmo sem garantia por operação.</p>
+
+      <h3>Relação com o código do repositório</h3>
+      <p>Este visualizador espelha os algoritmos de <code>avl_tree.py</code> e <code>splay_tree.py</code>: mesmas convenções de altura e fator, duplicata fora nas duas, remoção pelo sucessor em ordem e splay ao inserir e ao pesquisar. A verificação de correção está em <code>tests/test_arvores.py</code>, com testes de propriedade comparando o conteúdo com um conjunto de referência e conferindo os invariantes de cada árvore.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Projeto de disciplina de Estruturas de Dados. Código e testes no repositório ED2-Lista01.</p>
+  </footer>
+
+  <script src="avl.js"></script>
+  <script src="splay.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
