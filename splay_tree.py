@@ -61,8 +61,10 @@ class SPLAY:
             return no_atual
         elif chave < no_atual.chave and no_atual.esquerda is not None:
             return self._BuscaSPLAY(chave, no_atual.esquerda)
-        elif no_atual.direita is not None:
+        elif chave > no_atual.chave and no_atual.direita is not None:
             return self._BuscaSPLAY(chave, no_atual.direita)
+        else:
+            return None
 
     def RemoveSPLAY(self, chave):
         no = self.BuscaSPLAY(chave)

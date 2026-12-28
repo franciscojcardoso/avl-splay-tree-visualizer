@@ -5,7 +5,7 @@ import os
 class NodoAVL:
     def __init__(self, chave):
         self.chave = chave
-        self.altura = 1
+        self.altura = 0
         self.esquerda = None
         self.direita = None
         self.fator_balanceamento = 0
